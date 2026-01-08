@@ -1,37 +1,37 @@
-import { Label, List, ListItem, TextInput } from 'flowbite-react'
-import { useState } from 'react'
-import { HiTrash } from 'react-icons/hi'
+import { Label, List, ListItem, TextInput } from "flowbite-react";
+import { useState } from "react";
+import { HiTrash } from "react-icons/hi";
 
 interface ExtendableListProps {
-  items: string[]
-  onChange: (items: string[]) => void
+  items: string[];
+  onChange: (items: string[]) => void;
 }
 
 export function ExtendableList({ items, onChange }: ExtendableListProps) {
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState("");
 
   const handleAddItem = () => {
-    const trimmedValue = inputValue.trim()
+    const trimmedValue = inputValue.trim();
     if (trimmedValue) {
-      onChange([...items, trimmedValue])
+      onChange([...items, trimmedValue]);
     }
-    setInputValue('')
-  }
+    setInputValue("");
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleAddItem()
+    if (e.key === "Enter") {
+      handleAddItem();
     }
-  }
+  };
 
   const handleBlur = () => {
-    handleAddItem()
-  }
+    handleAddItem();
+  };
 
   const handleDelete = (index: number) => {
-    const newItems = items.filter((_, i) => i !== index)
-    onChange(newItems)
-  }
+    const newItems = items.filter((_, i) => i !== index);
+    onChange(newItems);
+  };
 
   return (
     <div>
@@ -49,19 +49,17 @@ export function ExtendableList({ items, onChange }: ExtendableListProps) {
             </button>
           </ListItem>
         ))}
-        <ListItem>
-          <div className="w-full">
-            <Label htmlFor="add-item">Add item</Label>
-            <TextInput
-              id="add-item"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              onBlur={handleBlur}
-            />
-          </div>
-        </ListItem>
       </List>
+      <div className="w-full">
+        <Label htmlFor="add-item">Add item</Label>
+        <TextInput
+          id="add-item"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
+        />
+      </div>
     </div>
-  )
+  );
 }
