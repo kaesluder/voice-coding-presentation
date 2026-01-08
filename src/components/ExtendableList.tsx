@@ -50,7 +50,7 @@ export function ExtendableList({ items, onChange }: ExtendableListProps) {
           </ListItem>
         ))}
       </List>
-      <div className="w-full">
+      <div className="w-full mt-4">
         <Label htmlFor="add-item">Add item</Label>
         <TextInput
           id="add-item"
